@@ -16,12 +16,12 @@ If you read only one, read the second.
 
 ## The short version
 
-- **Limits belong in code.** An instruction can be forgotten. A blocked command can't.
+- **Limits belong in code.** An instruction can be forgotten. A check that runs every time is harder to miss.
 - **Give each helper one small job.** Whoever checks the work shouldn't be whoever made it.
 - **Use ordinary code for everything with one right answer,** such as dates, sums and exact quotes.
 - **Test against the simple way,** by rules written before the test.
 - **Keep what can't be taken back for a person.** Sending, paying, publishing and deleting stay with me.
 
-Each article has prompts in grey boxes. Copy them and change them for your own work.
+Each article has prompts you can copy and change for your own work.
 
-Claude helped me write these articles too. I checked them against the records of my projects.
+Claude helped me write these articles too, and we checked the examples against the records of my projects.
