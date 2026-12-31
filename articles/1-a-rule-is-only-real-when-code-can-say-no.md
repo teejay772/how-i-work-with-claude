@@ -4,7 +4,7 @@
 
 *Five things that went wrong while I worked with Claude, and what I built after each one.*
 
-I'm a computational chemist, not a software engineer. Since October I've been building a research project with Claude Code. It downloads prices, tests ideas on them, and for seven weeks it ran by itself every day, with simulated orders. No real money was involved.
+I'm not a software engineer. Since October I've been building a research project with Claude Code. It downloads prices, tests ideas on them, and for seven weeks it ran by itself every day, with simulated orders. No real money was involved.
 
 Claude wrote most of the code. My job was to decide what it was allowed to do, and how I'd know when it was wrong.
 
