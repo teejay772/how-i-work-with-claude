@@ -1,6 +1,6 @@
 # How I work with Claude
 
-I'm Nimasha Thejani Ganegoda Gei, a computational chemist in Dubai. I use Claude and Claude Code for almost everything I
+I'm TJ, a computational chemist in Dubai. I use Claude and Claude Code for almost everything I
 build. Claude writes most of the code. I decide what it may do, how the work is divided, and how we find out that
 something is wrong.
 
