@@ -6,13 +6,29 @@ something is wrong.
 
 These three articles are about that second part. Every example happened in my own projects, mistakes included.
 
-| | Article | What it's about |
-|---|---|---|
-| 1 | [A rule is only real when code can say no](articles/1-a-rule-is-only-real-when-code-can-say-no.md) | Five things that went wrong, or could have, and the safety checks I built after each one |
-| 2 | [I built an AI system with several readers. One simple prompt found more](articles/2-one-simple-prompt-found-more.md) | A fair test of my own system, and what I learned when it didn't win |
-| 3 | [What I give to Claude, what I give to code, and what I keep](articles/3-what-i-give-to-claude.md) | How I divide a job, with a small form to copy |
+![Flowchart: I set the limits, Claude does the work, code checks it, I decide. When something goes wrong, we write it down, turn it into a test and try to break it.](images/0-how-i-work.png)
 
-If you read only one, read the second.
+In the pictures, the cat is me, the robots are Claude and the little machine is ordinary code. The cat also lives in [Touch Bar Cat](https://github.com/teejay772/TouchBarCat).
+
+## The articles
+
+### 1. [A rule is only real when code can say no](articles/1-a-rule-is-only-real-when-code-can-say-no.md)
+
+[![Cover of article 1](images/1-cover.png)](articles/1-a-rule-is-only-real-when-code-can-say-no.md)
+
+Five things that went wrong, or could have, and the safety checks I built after each one.
+
+### 2. [I built an AI system with several readers. One simple prompt found more](articles/2-one-simple-prompt-found-more.md)
+
+[![Cover of article 2](images/2-cover.png)](articles/2-one-simple-prompt-found-more.md)
+
+A test of my own system, and what I learned when it didn't win. If you read only one, read this one.
+
+### 3. [What I give to Claude, what I give to code, and what I keep](articles/3-what-i-give-to-claude.md)
+
+[![Cover of article 3](images/3-cover.png)](articles/3-what-i-give-to-claude.md)
+
+How I divide a job, with a small form to copy.
 
 ## The short version
 

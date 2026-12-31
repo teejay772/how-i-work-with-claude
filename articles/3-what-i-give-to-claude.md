@@ -1,3 +1,5 @@
+![A robot, a small machine and a pixel cat, each on its own box.](../images/3-cover.png)
+
 # What I give to Claude, what I give to code, and what I keep
 
 *How I divide the work, with examples from things I really use.*
@@ -11,6 +13,8 @@ I use Claude for almost everything too. It wrote most of the code in my projects
 | **Claude** | Reading, writing, comparing, finding what I missed | "Which of these sentences is a promise?" |
 | **Code** | Everything with exactly one right answer | "Which date is Friday next week?" |
 | **Me** | Everything that can't be taken back, and everything about taste | "Send it." "Stop this." "This isn't good enough." |
+
+![Three cards: Claude reads and writes, code does everything with one right answer, and I keep what can't be taken back. One promise goes through all three: Claude copies the words, code finds the date, I say yes.](../images/3-piles.png)
 
 Some of my worst mistakes came from putting something in the wrong pile.
 
@@ -32,9 +36,19 @@ Code can be wrong too, and mine was. The difference is what happens next. I wrot
 
 I built a personal dashboard called [Meridian](https://github.com/teejay772/meridian). It can search my email and tick off my tasks. It cannot send an email or delete one. If it gets a task wrong, I press Undo. There's no Undo for an email.
 
+![The home page of Meridian with a schedule, an inbox, goals and an assistant.](../images/3-meridian.png)
+
+*Meridian. Every name, email and health figure in this picture is invented.*
+
 I also run a small science journal. Every morning, Claude looks through new studies and suggests a few that could become an article. Its instructions say: *you only suggest.* I pick.
 
+![The morning scout. Its instructions say that it only suggests. On 24 December it found 2 article seeds and 10 papers. On 28 December it found nothing and said so.](../images/3-scout.png)
+
+*Two real mornings. I like the second one: it found nothing, and it said so.*
+
 My test is simple: **can I take it back?** If yes, the AI may do it, and I look later. If no, it prepares everything and waits for me.
+
+![Can I take it back? Yes: Claude may do it, such as ticking off a task. No: it waits for me, such as sending an email, publishing, paying or deleting.](../images/3-undo.png)
 
 > Before I look at the work: which of these changes would be hardest to undo? What did you check, and how? What did you not check? Which decisions did you make without me?
 
@@ -57,6 +71,8 @@ A new session reads them and continues. It also helps me, because in three weeks
 At one point I had nine AI reviewers for one research project. One for rules, one for doubts, one for data, one for risk, and so on. It felt very professional.
 
 It was too much. A review costs time and tokens, and somebody has to read it. So I cut it back. Five have a fixed moment when they're used. The other four come only when I call them. A normal change gets one reviewer. A new result gets two: one asks "did you follow the rules?" and the other asks "is this just luck?"
+
+![An ordinary change gets one reviewer and a new result gets two. Then I decide. Five reviewers have a fixed moment: rules, luck, live code, data and risk. Four sleep until I call.](../images/3-reviewers.png)
 
 Extra checks stay only where they've already caught something.
 

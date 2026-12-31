@@ -1,3 +1,5 @@
+![A robot with a letter stands at a barrier. A pixel cat in a guard's cap says no.](../images/1-cover.png)
+
 # A rule is only real when code can say no
 
 *Five things that went wrong while I worked with Claude, and what I built after each one.*
@@ -23,6 +25,8 @@ block() {
 
 `exit 2` tells Claude Code: stop, and here is why. Claude reads the reason and chooses another way to do its work.
 
+![Flowchart: Claude wants to run a command, a guard script reads it first, and the command either runs or is blocked with a reason. Four checks always run: order tools, commands, code changes and the diary.](../images/1-guard.png)
+
 Ten days later I noticed something obvious. Claude also had a direct connection to the trading account, with its own buttons for placing and cancelling orders. Those buttons never passed through my script. I'd been guarding commands, and this wasn't a command.
 
 I blocked those tools by name in the settings. Reading prices and positions still works.
@@ -47,6 +51,8 @@ Now a failed order always gets its own line, with one of three labels:
 
 The third label is my favourite. Most programs know only "worked" and "failed", and real life has a third answer.
 
+![Three cards. NOT_SENT: it never left, no order exists. REJECTED: the broker said no, no order exists. UNKNOWN: the line went quiet, the order may exist, so check before you try again.](../images/1-three-answers.png)
+
 **What I do now:** I ask for every automatic job, "If this fails at 4:30 in the morning, what will I see at breakfast?" If the answer is "nothing", it isn't finished.
 
 > Go through this job step by step. For each step: if it fails here, what will I see tomorrow, and where? Show me every place where the answer is "nothing". Don't fix anything yet.
@@ -59,6 +65,8 @@ If the first order had already gone through, I would have bought twice.
 
 My log shows no sign that it ever happened, but it could have. So for orders, and only for orders, I turned the automatic retry off. Each order also gets its own ID, which is written down *before* it's sent. After an unclear answer, the program doesn't send another one. On its next run it asks, "Do you have an order with this ID?"
 
+![Two flows. Before: send the order, no answer, the library sends it again, maybe two orders. Now: write down the ID, send once, write UNKNOWN if there is no answer, ask for that ID on the next run.](../images/1-retry.png)
+
 **What I do now:** reading something twice is harmless. Sending, paying or booking twice is not. I never let the two share the same retry.
 
 > List every action in this project that changes something outside this computer. For each one: what happens if it runs twice? What happens if the answer never arrives?
@@ -69,7 +77,17 @@ The script ignores harmless commands, such as those that only show a file. In De
 
 We wrote twelve commands that should be blocked and ran them against the old script. It stopped three. Nine got through.
 
-After the repair, all twelve were blocked. The new version is also a little too strict, and sometimes refuses something harmless. Today it blocked a test file because of one word inside it. I can live with that. A false "no" costs me a minute.
+After the repair, all twelve were blocked.
+
+![Twelve test commands. The old guard stopped 3 and let 9 through. The repaired guard stopped all 12.](../images/1-twelve.png)
+
+The new version is also a little too strict, and sometimes refuses something harmless. It even stopped Claude from drawing the pictures for this article:
+
+![A Claude Code session. I ask for a nicer article with cute characters. The guard blocks the drawing command. Claude says it is a false alarm, leaves the check alone and saves the file with the normal editor.](../images/1-session.png)
+
+*From a real session on 31 December 2026, shortened.*
+
+I can live with that. A false "no" costs me a minute.
 
 **What I do now:** I test the guard like any other code, with a list of things it must stop *and* a list of things it must let through.
 
@@ -80,6 +98,8 @@ After the repair, all twelve were blocked. The new version is also a little too 
 I keep a diary of every test I run, including the ones that failed. AI likes tidy documents, and so do I. That's dangerous for a diary, because a tidy diary slowly turns into a story where everything went well.
 
 So another small script compares the diary with the last saved version after each step Claude takes. If an old line changed or disappeared, it complains and shows which one. To correct a mistake, I add a new line below with today's date.
+
+![Two flows. If an old line changes, the script complains, shows the line, and the old line goes back. If a new dated line is added below, the script is happy and both versions can be read.](../images/1-diary.png)
 
 The diary now has more than 1,600 lines, and some of them are embarrassing. That's what makes it useful.
 
