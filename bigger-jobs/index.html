@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Give Claude bigger jobs</title>
+<meta name="claude:search" content="An interactive guide to three articles by Addy Osmani about Claude Code, explained in plain words for people who don't code. Visitors run small experiments: a checking loop, 36 automatic races, random shopping baskets, two workers charging one customer, a request builder and a review game. Bright pixel-art page with a cat, robots and a small machine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#12304d;--night:#173b5e;--sky:#a5dcec;--pink:#ffc9d5;--sun:#ffdc7a;--hot:#d92b52;--ok:#1d7a4f;--soft:#48617a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;line-height:1.08;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,64px)}h2{font-size:clamp(31px,4.6vw,48px)}h3{font-size:25px;margin-bottom:8px}
+p{margin:0 0 12px;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(38px,5vw,72px);padding-inline:max(16px,calc((100vw - 1120px)/2))}
+.night{background:var(--night);color:#fff}.sky{background:var(--sky)}.pink{background:var(--pink)}.sun{background:var(--sun)}
+.lead{font-size:20px;margin-top:14px}.src{font-size:15px;margin-top:10px}
+.lab{background:#fff;color:var(--ink);padding:clamp(18px,3vw,32px);margin:34px 4px 0;box-shadow:0 -4px 0 var(--ink),0 4px 0 var(--ink),-4px 0 0 var(--ink),4px 0 0 var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 34px}
+button{font:700 17px/1.2 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--sun);border:0;min-height:44px;padding:10px 18px;margin:4px;cursor:pointer;box-shadow:0 -4px 0 var(--ink),0 4px 0 var(--ink),-4px 0 0 var(--ink),4px 0 0 var(--ink)}
+button:hover{background:#ffe9ac}button:active{transform:translateY(2px)}button.q{background:#fff;font-weight:600;font-size:16px;padding:8px 14px}button.q:hover{background:#eef7fa}
+:focus-visible{outline:3px solid var(--hot);outline-offset:6px}
+.row{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;margin-block:14px}
+.say{font-weight:600;font-size:18px;min-height:3.1em;margin:14px 0 0;max-width:none}
+.good{color:var(--ok)}.bad{color:var(--hot)}
+label.c{display:flex;gap:10px;align-items:flex-start;padding:9px 0;cursor:pointer}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--night)}
+input[type=range]{width:100%;height:44px;accent-color:var(--night);display:block}
+input[type=text],textarea,select{font:16px/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:0;width:100%;min-height:44px;padding:9px 11px}
+textarea{resize:vertical;display:block;field-sizing:content;min-height:76px}
+.f{display:block;font-weight:600;margin:0 0 14px}.f textarea{font-weight:400;margin-top:5px}
+nav{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:22px;font-weight:600}nav a{padding-block:8px}
+#stage{display:block;width:100%;height:auto;margin-top:6px}#stage g.move{transition:transform .55s steps(9)}
+.count{display:flex;gap:12px;align-items:center;font-weight:600;line-height:1.25}.num{font-size:46px;min-width:1.1ch}
+table{border-collapse:separate;border-spacing:3px;width:100%;table-layout:fixed;font-size:14px}
+th{font-weight:600;text-align:center;padding:2px 0;line-height:1.2}th:first-child{width:23%;text-align:left}
+td{height:34px;text-align:center;font-weight:700;background:#e8eef2;color:var(--soft)}td.w{background:#bfe8d1;color:#0f5134}td.x{background:var(--hot);color:#fff}td.e{background:#f3f6f8;color:transparent}
+ul.p,ol.p{margin:0;padding:0;list-style:none}
+.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px;margin-top:26px}.kinds b{display:block;font:700 21px/1.15 "Bricolage Grotesque",system-ui,sans-serif;margin-bottom:4px}
+.out{background:#eaf5f9;padding:16px 18px;margin-top:12px;min-height:7em}.out p:last-child{margin:0}
+.steps{margin:8px 0 0;padding-left:24px}.steps li{padding:2px 0}
+.bugs>li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:6px 24px;padding:14px 0;border-top:2px solid #d6e2ea}.bugs>li:first-child{border:0}.bugs p{margin:0;grid-column:1/-1;font-size:16px}
+#ask{white-space:pre-wrap;font-size:17px}
+.tips{columns:2;column-gap:44px;margin:18px 0 0;padding:0;list-style:none}.tips li{break-inside:avoid;padding:5px 0}.tips label b{display:block}
+.src2 li{padding:6px 0}
+.half{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 40px;align-items:end}
+@media(max-width:760px){.two,.half,.bugs>li{grid-template-columns:minmax(0,1fr)}.tips{columns:1}table{font-size:13px;border-spacing:2px}td{height:30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#stage g.move{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band night">
+  <div class="half">
+    <div>
+      <h1>Give Claude bigger jobs</h1>
+      <p class="lead">Three articles by Addy Osmani, who works on Claude Code, turned into things you can press. You don't need to know how to code.</p>
+    </div>
+    <p class="src">Made by TJ. The ideas are Addy's, and some examples are adapted from his. The words and games are ours. <a href="#sources">Read his originals</a></p>
+  </div>
+
+  <div class="lab" style="margin-top:28px">
+    <h3>Who finds the mistakes: you or Claude?</h3>
+    <p>This job has three hidden mistakes. Give it to Claude, then switch the check on and try again.</p>
+    <svg id="stage" shape-rendering="crispEdges" viewBox="0 0 900 236" role="img" aria-label="A robot, a small checking machine and a cat. A parcel moves between them."></svg>
+    <div class="row">
+      <button id="go">Give Claude the job</button>
+      <label class="c"><input type="checkbox" id="chk"> Claude can check its own work</label>
+    </div>
+    <p class="say" id="story" role="status">The robot is Claude, the machine is the check, and the cat is you.</p>
+    <div class="row">
+      <div class="count"><span class="num bad" id="n1">0</span> times you had<br>to step in</div>
+      <div class="count"><span class="num good" id="n2">0</span> mistakes Claude<br>found itself</div>
+    </div>
+  </div>
+  <nav aria-label="Sections"><a href="#build">Build something</a><a href="#check">Check it</a><a href="#hand-over">Hand over big work</a><a href="#tips">All 22 tips</a></nav>
+</header>
+
+<section class="band sky" id="build">
+  <h2>Ask for all of it, and let Claude try it</h2>
+  <p class="lead">Addy asked for a whole snowboarding game, not one piece at a time. Then Claude played it 36 times in about ten seconds. It found that two of the four riders could win by holding down one key.</p>
+  <p class="src">From <a href="https://x.com/addyosmani/status/2132737146096353512">How I use Claude Code to build apps</a>, 15 December 2026</p>
+
+  <div class="lab">
+    <h3>Play 36 races in a second</h3>
+    <p>This is our own tiny game: four runners, three tracks, and hurdles on the way. A good player jumps on time. Is there a cheat?</p>
+    <button id="play">Play all 36 races</button>
+    <div style="margin-top:16px"><table id="races"></table></div>
+    <p class="say" id="found" role="status">Each square is one race. A tick means the runner beat the rival. The page really runs them.</p>
+    <div id="tune" hidden>
+      <h3 style="margin-top:14px">Now fix the game</h3>
+      <p>A clear goal needs two halves. Without the second one, you could just make the race impossible.</p>
+      <div class="two">
+        <label for="pen">Hitting a hurdle costs <b id="penv"></b><input type="range" id="pen" min="0.2" max="2" step="0.1" value="0.4"></label>
+        <label for="riv">The rival runs <b id="rivv"></b><input type="range" id="riv" min="5.5" max="9" step="0.1" value="6.5"></label>
+      </div>
+      <ul class="p" id="goals" style="font-weight:600;font-size:18px"></ul>
+    </div>
+  </div>
+
+  <div class="lab">
+    <h3>How much should you tell a helper?</h3>
+    <p>Claude can start other Claudes to help. What they know changes how useful they are.</p>
+    <ul class="p bugs" id="help"></ul>
+  </div>
+</section>
+
+<section class="band pink" id="check">
+  <h2>A check only helps if it can say no</h2>
+  <p class="lead">Without a check, Claude stops when the work looks right. With one, it sees the mistake, reads why, and tries again before you hear about it.</p>
+  <p class="src">From <a href="https://x.com/addyosmani/status/2133821323004760171">Testing for coding agents</a>, 18 December 2026</p>
+  <div class="kinds">
+    <div><b>One step</b>Claude can start it alone, with no login by hand.</div>
+    <div><b>Yes or no</b>There's nothing to interpret.</div>
+    <div><b>Says why</b>"Needed 12 chairs, found 11" helps more than "failed".</div>
+    <div><b>Same every time</b>A second try can't pass by luck.</div>
+    <div><b>Quick</b>So it can run again and again.</div>
+  </div>
+
+  <div class="lab">
+    <h3>The test passed, and it was still wrong</h3>
+    <p>You want free delivery for orders over $50. Move the order to exactly $50.</p>
+    <label class="c"><input type="radio" name="how" id="how1" checked> "Free delivery for orders over $50."</label>
+    <label class="c"><input type="radio" name="how" id="how2"> The same, plus: "A $50 order pays for delivery. A $51 order doesn't."</label>
+    <label for="ord" style="display:block;margin-top:10px">The order is <b id="ordv"></b><input type="range" id="ord" min="45" max="55" step="1" value="47"></label>
+    <div class="two" style="margin-top:6px"><div class="out" style="min-height:0"><p>What you meant</p><p class="num" id="meant" style="font-size:28px"></p></div><div class="out" style="min-height:0"><p>What Claude built</p><p class="num" id="built" style="font-size:28px"></p></div></div>
+    <p class="say" id="why" role="status"></p>
+  </div>
+
+  <div class="lab">
+    <h3>Try 500 shopping baskets</h3>
+    <p>You can't think of every strange basket. So write down what must always be true, and let the computer invent the baskets.</p>
+    <div class="two">
+      <div><b>How the shop adds up</b>
+        <label class="c"><input type="radio" name="calc" id="calc1" checked> Prices minus the coupon</label>
+        <label class="c"><input type="radio" name="calc" id="calc2"> The total is always $0</label>
+        <label class="c"><input type="radio" name="calc" id="calc3"> Prices minus the coupon, but never below $0</label></div>
+      <div><b>What must always be true</b>
+        <label class="c"><input type="checkbox" id="r1" checked> The total is never below zero</label>
+        <label class="c"><input type="checkbox" id="r2"> Without a coupon, the total is the sum of the prices</label></div>
+    </div>
+    <div class="row"><button id="shop">Try 500 baskets</button></div>
+    <div class="out" id="shopout" role="status"><p>Start with the first way of adding up, and see what breaks it.</p></div>
+  </div>
+
+  <div class="lab">
+    <h3>One customer, charged twice</h3>
+    <p>Two workers share a list of orders. If one is slow, its order goes back on the list so the other can take it. That sounds safe. Let's try every order of events.</p>
+    <label class="c"><input type="checkbox" id="fix"> Give every pick-up a number, and refuse old numbers at the till</label>
+    <div class="row"><button id="every">Try every order</button></div>
+    <div class="out" id="everyout" role="status"><p>An ordinary test tries one order of events. This tries all of them. Programmers use a tool called TLA+ for this, and Claude can write it for them.</p></div>
+  </div>
+
+  <div class="lab">
+    <h3>Which check would catch it?</h3>
+    <p>There are five kinds. Each one sees something the others miss.</p>
+    <ul class="p bugs" id="bugs"></ul>
+    <p class="say" id="score" role="status"></p>
+  </div>
+</section>
+
+<section class="band sun" id="hand-over">
+  <h2>Say where to finish, not how to get there</h2>
+  <p class="lead">Ask to fix one crash and you get one fix. Ask for an app that doesn't crash, with a way to prove it, and Claude can look for the cause.</p>
+  <p class="src">From <a href="https://x.com/addyosmani/status/2136723307953262903">How to hand Claude Code bigger work</a>, 26 December 2026</p>
+
+  <div class="lab">
+    <h3>Build a bigger request</h3>
+    <p>Pick an example, then change it to something you need this week.</p>
+    <div class="row" id="pre"></div>
+    <div class="two">
+      <div>
+        <label class="f">What do you want in the end?<textarea id="b1" rows="4"></textarea></label>
+        <label class="f">How will you both know it's done?<textarea id="b2" rows="2"></textarea></label>
+        <label class="f">What must stay the same?<textarea id="b3" rows="2"></textarea></label>
+        <label class="c"><input type="checkbox" id="o1" checked> Ask me questions first</label>
+        <label class="c"><input type="checkbox" id="o2" checked> Let a second Claude try to prove it wrong</label>
+        <label class="c"><input type="checkbox" id="o3" checked> Tell me what wasn't checked</label>
+      </div>
+      <div><b>Your request</b><div class="out" id="ask"></div><div class="row"><button id="copy">Copy the request</button><span id="copied" role="status"></span></div></div>
+    </div>
+  </div>
+
+  <div class="lab">
+    <h3>You have time to read two</h3>
+    <p>Claude worked all night and changed six things in an online shop. Which two do you read yourself?</p>
+    <div id="six" class="two" style="gap:0 34px"></div>
+    <p class="say" id="sixout" role="status">Pick two.</p>
+  </div>
+</section>
+
+<section class="band" id="tips">
+  <h2>All 22 tips, in plain words</h2>
+  <p class="lead">Tick the ones you've tried. <b id="tried"></b></p>
+  <h3 style="margin-top:30px">Building apps</h3>
+  <ol class="tips" id="t1"></ol>
+  <h3 style="margin-top:34px">Bigger work</h3>
+  <ol class="tips" id="t2"></ol>
+  <p class="src" style="margin-top:22px">Commands and settings change often. Check the <a href="https://code.claude.com/docs">Claude Code docs</a> before you rely on one.</p>
+</section>
+
+<footer class="band night" id="sources">
+  <h2>Now read the originals</h2>
+  <p class="lead">They go much deeper, with real screenshots and prompts to copy.</p>
+  <ul class="p src2">
+    <li><a href="https://x.com/addyosmani/status/2132737146096353512">How I use Claude Code to build apps</a></li>
+    <li><a href="https://x.com/addyosmani/status/2133821323004760171">Testing for coding agents</a></li>
+    <li><a href="https://x.com/addyosmani/status/2136723307953262903">How to hand Claude Code bigger work</a></li>
+  </ul>
+  <p style="margin-top:22px">All three are by Addy Osmani. This page is a fan's guide: he and Anthropic haven't checked or approved it, and any mistake in it is ours.</p>
+  <p>I'm TJ, and I made this with Claude. My own articles are in <a href="https://github.com/teejay772/how-i-work-with-claude">How I work with Claude</a>.</p>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------- pixel characters ---------- */
+const CAT="......o.....o....|......oo...oo....|......ooooooo....|......okoooko....|......ooopooo....|.....oocccccoo...|....oooocccoooo..|...odooocccooodo.|...oooocccccoooo.|...odoocccccoodo.|o..oooocccccoooo.|.oooooccooccoooo.".split("|");
+const BOT=".......aa.......|.......dd.......|..bbbbbbbbbbbb..|..bnnnnnnnnnnb..|ddbnnnnnnnnnnbdd|ddbnnnnnnnnnnbdd|..bnnnnnnnnnnb..|..bnnnnnnnnnnb..|..bbbbbbbbbbbb..|.....dddddd.....|..dbbbbbbbbbbd..|..dbbwwbbbbbbd..|..dbbbbbbbbbbd..|...bbbbbbbbbb...|...bbb....bbb...|...ddd....ddd...".split("|");
+const BOX="....llllll....|....llllll....|..mmmmmmmmmm..|.mmmmmmmmmmmm.|.mssssssssssm.|.mssssssssssm.|.mssssssssssm.|.mmmmmmmmmmmm.|.mmkkkkkkkkmm.|.mmmmmmmmmmmm.|.mmmmmmmmmmmm.|..xx......xx..".split("|");
+const FACE={happy:[[5,4],[4,5],[6,5],[10,4],[9,5],[11,5],[6,6],[9,6],[7,7],[8,7]],look:[[6,4],[6,5],[11,4],[11,5],[7,7],[8,7]],oops:[[4,4],[5,4],[4,5],[5,5],[10,4],[11,4],[10,5],[11,5],[7,6],[8,6],[7,7],[8,7]]};
+const r=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+const grid=(g,p,x,y,u)=>g.map((s,j)=>[...s].map((k,i)=>p[k]?r(x+i*u,y+j*u,u+.4,u+.4,p[k]):"").join("")).join("");
+const cat=(x,y,u,wow)=>grid(CAT,{o:"#f5a14c",d:"#c76e29",c:"#fff2e0",p:wow?"#1a1a1f":"#ff99b2",k:"#1a1a1f"},x,y,u)+(wow?r(x+8*u,y+2*u,u,u,"#fff")+r(x+10*u,y+2*u,u,u,"#fff"):"");
+const bot=(x,y,u,m)=>grid(BOT,{a:"#f6c945",d:"#2f8fa8",b:"#58b7ce",n:"#173b5e",w:"#fff"},x,y,u)+FACE[m].map(([i,j])=>r(x+i*u,y+j*u,u+.4,u+.4,"#bdf3ff")).join("");
+const box=(x,y,u,s)=>grid(BOX,{l:s=="no"?"#ff5978":s=="ok"?"#58b58a":"#f6c945",m:"#7f96a6",s:"#173b5e",k:"#1a1a1f",x:"#4d6170"},x,y,u)+({ok:[[4,5],[5,6],[6,5],[7,4]],no:[[5,4],[6,5],[7,6],[7,4],[5,6]],dots:[[4,5],[6,5],[8,5]]})[s].map(([i,j])=>r(x+(i+.5)*u,y+j*u,u,u,s=="no"?"#ff8fa3":s=="ok"?"#8bf0bd":"#bdf3ff")).join("");
+const parcel=r(0,0,54,42,"#d9a066")+r(0,0,54,6,"#ebc08d")+r(24,0,6,42,"#ff5978")+r(0,18,54,6,"#ff5978");
+
+/* ---------- who finds the mistakes ---------- */
+$("stage").innerHTML=r(0,212,900,8,"#12304d")+`<g id="B"></g><g id="M"></g><g id="C"></g><g class="move" id="P">${parcel}</g>`;
+const AT={bot:210,box:512,cat:648};
+const pose=(b,m,c,at)=>{$("B").innerHTML=bot(40,52,10,b);$("M").innerHTML=box(366,68,12,m);$("M").setAttribute("opacity",$("chk").checked?1:.22);$("C").innerHTML=cat(700,68,12,c);$("P").style.transform=`translate(${AT[at]}px,170px)`};
+let turn=0;
+const rest=()=>{turn++;pose("happy","dots",false,"bot");$("n1").textContent=$("n2").textContent=0};
+rest();
+$("chk").onchange=()=>{rest();$("story").textContent=$("chk").checked?"The check is on. Give Claude the same job again.":"The check is off. Claude has to trust its own eyes."};
+$("go").onclick=async()=>{
+  rest();const me=turn,on=$("chk").checked,tell=s=>$("story").textContent=s;let a=0,b=0;
+  for(let left=3;;left--){
+    pose("look","dots",false,"bot");tell(left==3?"Claude is working.":"Claude is fixing it.");await wait(850);if(me!=turn)return;
+    if(on){
+      pose("look","dots",false,"box");await wait(750);if(me!=turn)return;
+      if(left){$("n2").textContent=++b;pose("oops","no",false,"box");tell("The check says no, and says why. You're still drinking your coffee.");await wait(1250);if(me!=turn)return;continue}
+      pose("happy","ok",false,"box");await wait(600);if(me!=turn)return;
+    }else if(left){
+      pose("happy","dots",false,"cat");tell('Claude says: "Done!"');await wait(850);if(me!=turn)return;
+      $("n1").textContent=++a;pose("oops","dots",true,"cat");tell("It's broken. You find the mistake, explain it, and wait.");await wait(1250);if(me!=turn)return;continue
+    }
+    pose("happy",on?"ok":"dots",false,"cat");
+    tell(on?"It works, and you only looked once. Now you could give Claude ten jobs like this.":"It works, but you had to come back three times. Now switch the check on.");return
+  }
+};
+
+/* ---------- 36 races ---------- */
+const RUN=[["Cat",9,.5],["Blue robot",8.2,1],["Gold robot",8.6,1.2],["Pink robot",8,.6]],TRACK=[[100,8],[140,14],[120,11]],STYLE=["Only run","Jump late","Jump on time"];
+const wins=(v,k,L,n,s)=>{const p=+$("pen").value*k;return L/v+n*[p,.2+p/2,.2][s]<L/+$("riv").value};
+let shown=0;
+const draw=()=>{let i=0,cheat=0,fair=0,who=new Set;
+  const body=RUN.map(([name,v,k])=>`<tr><th scope="row">${name}</th>`+STYLE.map((_,s)=>TRACK.map(([L,n])=>{const w=wins(v,k,L,n,s);if(w&&!s){cheat++;who.add(name)}if(w&&s==2)fair++;const on=s*12+RUN.findIndex(q=>q[0]==name)*3+(i++%3)<shown;return `<td class="${!on?"e":w?(s?"w":"x"):""}" aria-label="${on?(w?"won":"lost"):"not played"}">${w?"✓":"–"}</td>`}).join("")).join("")+"</tr>").join("");
+  $("races").innerHTML=`<thead><tr><th scope="col">Runner</th>${STYLE.map(s=>`<th scope="col" colspan="3">${s}</th>`).join("")}</tr></thead><tbody>${body}</tbody>`;
+  $("penv").textContent=(+$("pen").value).toFixed(1)+" seconds";$("rivv").textContent=(+$("riv").value).toFixed(1)+" metres a second";
+  const g=(ok,t)=>`<li class="${ok?"good":"bad"}">${ok?"Yes":"Not yet"}: ${t}</li>`;
+  $("goals").innerHTML=g(!cheat,`nobody wins by only running (${cheat} of 12 do)`)+g(fair==12,`everybody can win by jumping on time (${fair} of 12 do)`);
+  if(shown==36)$("found").textContent=!cheat&&fair==12?"Fixed. The cheat is gone, and the race is still fun to win.":!cheat?"The cheat is gone, but now even good players lose. That's why the goal needs its second half.":`Found it. ${[...who].join(" and ")} can win without ever jumping. You might play for an hour before you notice.`;
+};
+draw();
+$("play").onclick=async()=>{$("found").textContent="Playing...";for(shown=0;shown<36;){shown+=2;draw();await wait(28)}$("tune").hidden=false};
+$("pen").oninput=$("riv").oninput=()=>{shown=36;$("tune").hidden=false;draw()};
+
+/* ---------- helpers ---------- */
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const quiz=(el,items,opts,done)=>{
+  $(el).innerHTML=items.map((q,i)=>`<li><label for="${el}${i}">${q[0]}</label><select id="${el}${i}"><option value="">Choose</option>${opts.map((o,j)=>`<option value="${j}">${o}</option>`).join("")}</select><p id="${el}a${i}" role="status" hidden></p></li>`).join("");
+  items.forEach((q,i)=>$(el+i).onchange=()=>{const v=$(el+i).value,a=$(el+"a"+i),ok=+v===q[1];a.hidden=v==="";a.className=ok?"good":"bad";a.textContent=ok?"Yes. "+q[2]:"Not the best one. "+q[3];done&&done(items.filter((q,i)=>$(el+i).value!==""&&+$(el+i).value===q[1]).length)});
+};
+quiz("help",[
+  ["You're writing the menu. Somebody should update the opening hours you just agreed on.",0,"It needs your whole conversation, or it can't know what you agreed.","It would have to guess the new hours."],
+  ["Your menu is finished. Somebody should look for mistakes.",1,"Somebody who doesn't know your reasons sees the page as a guest would.","If it knows why you did everything, it will tend to agree with you."],
+  ["Ninety product pages, and some of the pictures are broken.",2,"Give each helper a few pages. The last page then gets as much care as the first.","One helper with all ninety pages gets less careful towards the end."]
+],["Everything we said","Almost nothing","One small part each"]);
+
+/* ---------- free delivery ---------- */
+const deliver=()=>{const n=+$("ord").value,exact=$("how2").checked,m=n>50,b=exact?n>50:n>=50,t=x=>x?"Free delivery":"Pays for delivery";
+  $("ordv").textContent="$"+n;$("meant").textContent=t(m);$("built").textContent=t(b);
+  $("why").className="say "+(m==b?"":"bad");
+  $("why").textContent=exact?"Two exact examples, and there's nothing left to guess.":m!=b?'Claude read "over $50" as "$50 or more". Its own test says the same, so the test passes. It only proves that Claude agrees with itself.':"They agree here. Keep moving."};
+["ord","how1","how2"].forEach(i=>$(i).addEventListener("input",deliver));deliver();
+
+/* ---------- 500 baskets ---------- */
+const sum=a=>a.reduce((x,y)=>x+y,0),any=n=>Math.floor(Math.random()*(n+1));
+const total=(p,c)=>$("calc2").checked?0:$("calc3").checked?Math.max(0,sum(p)-c):sum(p)-c;
+const broken=(p,c)=>$("r1").checked&&total(p,c)<0?"The total is below zero":$("r2").checked&&!c&&total(p,c)!==sum(p)?"There's no coupon, but the total isn't the sum of the prices":"";
+const show=(p,c)=>`${p.length?`prices ${p.map(x=>"$"+x).join(", ")}`:"an empty basket"} and ${c?`a $${c} coupon`:"no coupon"}: total ${total(p,c)<0?"-":""}$${Math.abs(total(p,c))}`;
+$("shop").onclick=()=>{const o=$("shopout");
+  if(!$("r1").checked&&!$("r2").checked){o.innerHTML="<p>With no rule, nothing can fail. Tick at least one.</p>";return}
+  for(let i=1;i<=500;i++){let p=Array.from({length:any(5)},()=>1+any(39)),c=Math.random()<.4?0:any(60),bad=broken(p,c);if(!bad)continue;
+    const first=show(p,c);
+    for(let go=true;go;){go=false;for(const [q,d] of [...p.map((_,k)=>[p.filter((_,j)=>j!=k),c]),...(c?[[p,c-1]]:[]),...p.flatMap((x,k)=>x>1?[[p.map((y,j)=>j==k?y-1:y),c]]:[])])if(broken(q,d)){p=q;c=d;go=true;break}}
+    o.innerHTML=`<p class="bad"><b>Basket ${i} broke the rule. ${broken(p,c)}.</b></p><p>It was ${first}.</p><p>Then the computer made it as small as possible: <b>${show(p,c)}</b>. That's easy to explain to Claude.</p>`;return}
+  o.innerHTML=`<p class="good"><b>All 500 baskets kept the rules you ticked.</b></p><p>${$("calc2").checked?"But this shop gives everything away! One rule isn't enough. Tick the second one too.":$("r1").checked&&$("r2").checked?"With both rules ticked, the shop can't cheat its way through.":"Now tick both rules and try again."}</p>`};
+
+/* ---------- every order of events ---------- */
+const orders=fix=>{const all=[],go=(s,path)=>{const next=[];
+    for(const w of ["A","B"]){
+      if(!s[w]&&!s.own&&!s.closed)next.push([`Worker ${w} takes the order${fix?` and gets number ${s.last+1}`:""}`,{...s,own:w,last:s.last+1,[w]:s.last+1}]);
+      if(s[w]&&!s["p"+w]){const ok=!fix||s[w]==s.last;next.push([ok?`Worker ${w} charges the customer`:`Worker ${w} tries to charge, but number ${s[w]} is old and is refused`,{...s,["p"+w]:1,paid:s.paid+(ok?1:0),closed:s.closed||ok,own:ok?"":s.own}])}
+    }
+    if(s.own&&!s.late&&!s.closed)next.push([`Worker ${s.own} is slow, so the order goes back on the list`,{...s,own:"",late:1}]);
+    if(!next.length)all.push([path,s.paid]);else next.forEach(([t,n])=>go(n,[...path,t]))};
+  go({own:"",last:0,paid:0},[]);return all};
+$("every").onclick=()=>{const all=orders($("fix").checked),bad=all.filter(x=>x[1]>1),ex=(bad[0]||all.filter(x=>x[0].some(t=>/refused/.test(t)))[0]);
+  $("everyout").innerHTML=`<p class="${bad.length?"bad":"good"}"><b>${all.length} possible orders. The customer pays twice in ${bad.length} of them.</b></p><p>${bad.length?"Here's one:":"The slow worker can still come back, but the old number doesn't work any more:"}</p><ol class="steps">${ex[0].map(t=>`<li>${t}</li>`).join("")}</ol>`};
+$("fix").onchange=()=>$("everyout").innerHTML=`<p>${$("fix").checked?"The new rule is on.":"The new rule is off."} Try every order again.</p>`;
+
+/* ---------- which check ---------- */
+const KIND=["One small piece, with exact numbers","Two parts working together","The whole path a customer takes","A rule that must always be true","Every possible order of events"];
+quiz("bugs",[
+  ["An order of exactly $50 gets free delivery, and it shouldn't.",0,"Programmers call this a unit test. Give it the exact numbers yourself.","Look for the smallest check that could see one wrong number."],
+  ["The booking page saves Dubai time, but the calendar reads it as London time.",1,"This is an integration test. Each part looks right alone.","Each part looks right alone. The mistake is between them."],
+  ["The customer pays, but the order never shows up in their account.",2,"This is an end-to-end test: buy something, then look for it in the order history.","You'd have to act like a customer from beginning to end."],
+  ["A strange mix of coupons makes a total of minus $3.",3,"This is a property test. The computer looks for the strange mix, so you don't have to.","Nobody would think of that mix. What must be true for every mix?"],
+  ["Once in ten thousand orders, two workers charge the same customer.",4,"This is what TLA+ is for. It checks the plan, so you still need tests for the code.","It only happens when things run in an unlucky order."]
+],KIND,n=>$("score").textContent=n==5?"All five. You could plan the tests for a small shop now.":n?`${n} of 5 so far.`:"");
+
+/* ---------- request builder ---------- */
+const PRE=[["Slow website","I want our home page to feel fast on an old phone. Find out what makes it slow and fix it.","It opens in under two seconds. Show me the times before and after.","The page looks the same, and the payment page isn't touched."],
+  ["Customer questions","I want customers to stop asking the same questions. Read last month's messages, find the five most common ones, and write clear answers for our help page.","Each answer names the messages it covers, and every fact in it has a source.","Don't send anything to customers, and leave their names out."],
+  ["Messy folder","I want to find any document in my work folder in ten seconds. Work out what's in there and arrange it.","Every file is still there: count them before and after. Test it by finding five files that I name.","Don't delete or rename anything. Show me the plan before you move files."]];
+$("pre").innerHTML=PRE.map((p,i)=>`<button class="q" id="p${i}">${p[0]}</button>`).join("");
+const ask=()=>{const v=i=>$(i).value.trim(),c=i=>$(i).checked;return [v("b1"),v("b2")&&"It's done when this is true: "+v("b2"),v("b3")&&"What must stay the same: "+v("b3"),"How you get there is up to you.",
+  c("o1")&&"Before you start, ask me about anything that would change your plan. One question at a time, each with your best guess.",
+  c("o2")&&"When you think you're done, give the result to a fresh helper who tries to prove it wrong. Fix what it can show.",
+  c("o3")&&"At the end, tell me what you checked, what you didn't check, and which change would be hardest to undo."].filter(Boolean).join("\n\n")};
+const redo=()=>{$("ask").textContent=ask();$("copied").textContent=""};
+const fill=i=>{["b1","b2","b3"].forEach((b,k)=>$(b).value=PRE[i][k+1]);redo()};
+PRE.forEach((_,i)=>$("p"+i).onclick=()=>fill(i));["b1","b2","b3","o1","o2","o3"].forEach(i=>$(i).addEventListener("input",redo));fill(0);
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(ask());$("copied").textContent="Copied"}catch{const s=getSelection();s.selectAllChildren($("ask"));$("copied").textContent="Selected. Press Cmd+C or Ctrl+C"}};
+
+/* ---------- read two of six ---------- */
+const SIX=[["The Buy button is now blue",0],["Accounts unused for two years are deleted",1],["Spelling on the About page",0],["A new way to work out refunds",1],["Product pictures load faster",0],["The menu is in a new order",0]];
+$("six").innerHTML=SIX.map((s,i)=>`<label class="c"><input type="checkbox" id="s${i}"> ${s[0]}</label>`).join("");
+SIX.forEach((_,i)=>$("s"+i).onchange=()=>{const on=SIX.filter((_,j)=>$("s"+j).checked),o=$("sixout"),g=on.filter(s=>s[1]).length;o.className="say"+(on.length==2?(g==2?" good":" bad"):"");
+  o.textContent=on.length<2?(on.length?"One more.":"Pick two."):on.length>2?"You only have time for two. Untick one.":g==2?"Yes. Deleted accounts and wrong refunds are hard to take back. For the other four, look at Claude's evidence and move on.":"Ask one question about each: if it's wrong, can I undo it in a minute? A colour, yes. Deleted accounts, no."});
+
+/* ---------- tips ---------- */
+const T=[[["Ask for the whole thing","Describe how it should feel and what matters most. Leave the technical choices open."],
+ ["Talk to one Claude that runs the others","In a Project, one Claude gives out the jobs, reads the reports and stays free to talk to you."],
+ ["Build it so Claude can use it","Give it a test user, sample data and a way to jump to any screen."],
+ ["Decide with your eyes","For questions of taste, ask for a small page with sliders and choose by looking."],
+ ["Let helpers argue","A helper who knows nothing about your reasons is the best critic. If it still finds problems after three rounds, rethink the idea."],
+ ["Test the order of events","For saving, syncing or trying again, ask Claude to check every order with TLA+."],
+ ["Close the laptop","Long jobs can run in the cloud. Protect your main copy first."],
+ ["Treat open chats like an inbox","Ask Claude which of your sessions are waiting for you."],
+ ["Let long chats get shorter","Claude sums up a long chat by itself. Keep the goal and the reasons in a notes file, because reasons get lost first."],
+ ["Let Claude build your setup","If you ask for the same thing again and again, turn it into a check or a scheduled task."]],
+ [["Teach Claude to start your app","Let it work that out once and save it as a skill, which is a saved set of instructions."],
+ ["Ask for the bigger version","Go one level up, from one crash to all of them. Then ask what access was missing."],
+ ["Say the result, not the steps","Give a number to reach and what must stay the same."],
+ ["Let Claude interview you","One question at a time, before a long job, each with its best guess."],
+ ["Send in a second Claude","A fresh one tries to disprove the findings by running things. Keep only what survives."],
+ ["Don't let it stop on red","A Stop hook is a small script that runs the tests each time Claude wants to finish."],
+ ["Correct it twice, then write a rule","Put it in CLAUDE.md, the file Claude reads at the start. Keep that file under about 200 lines."],
+ ["Tell auto mode your limits","Write them in plain words, as you would for a new colleague. Block what must never happen."],
+ ["Move long jobs to the cloud","They go on while your laptop is closed, and you can answer from your phone."],
+ ["Give boring chores a day","Start with one small job every Monday that's easy to check."],
+ ["Let Claude finish the last part","/ship deals with failed checks and comments on a change. You decide whether it goes in."],
+ ["Decide what you'll read","Start with what's hardest to undo, and ask what wasn't checked."]]];
+let mine={};try{mine=JSON.parse(localStorage.getItem("bigger-jobs-tried"))||{}}catch{}
+T.forEach((l,k)=>$("t"+(k+1)).innerHTML=l.map((t,i)=>`<li><label class="c"><input class="t" type="checkbox" id="t${k}-${i}" ${mine[`t${k}-${i}`]?"checked":""}><span><b>${esc(t[0])}</b>${esc(t[1])}</span></label></li>`).join(""));
+const count=()=>{const n=document.querySelectorAll(".t:checked").length;$("tried").textContent=n?`${n} of 22 so far.`:""};count();
+$("tips").addEventListener("change",e=>{mine[e.target.id]=e.target.checked?1:0;try{localStorage.setItem("bigger-jobs-tried",JSON.stringify(mine))}catch{}count()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input:not(.t),textarea,select').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

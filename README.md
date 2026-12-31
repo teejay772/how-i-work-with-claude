@@ -30,6 +30,12 @@ A test of my own system, and what I learned when it didn't win. If you read only
 
 How I divide a job, with a small form to copy.
 
+## Try it yourself
+
+**[Give Claude bigger jobs](https://teejay772.github.io/how-i-work-with-claude/bigger-jobs/)** is an interactive page about three articles by [Addy Osmani](https://x.com/addyosmani), who works on Claude Code. You can play 36 races to find a cheat, break a shop with 500 random baskets, and build a bigger request for your own work. You don't need to know how to code.
+
+The ideas are his, and some examples are adapted from his. The words and games are ours, and he hasn't checked or approved the page.
+
 ## The short version
 
 - **Limits belong in code.** An instruction can be forgotten. A check that runs every time is harder to miss.
